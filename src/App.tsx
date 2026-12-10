@@ -1,9 +1,14 @@
-function App() {
+import { Route, Routes } from 'react-router'
+import { NotFoundPage } from './components/NotFoundPage'
+import { HomePage } from './features/catalog/HomePage'
+import { ProductDetailPage } from './features/catalog/ProductDetailPage'
+
+export function App() {
   return (
-    <main>
-      <h1>Dulces Pétalos</h1>
-    </main>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/product/:id" element={<ProductDetailPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   )
 }
-
-export default App
