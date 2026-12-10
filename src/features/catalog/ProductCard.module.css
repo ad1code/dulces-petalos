@@ -1,0 +1,18 @@
+/* Solo lo estructural; el aspecto llega con la maqueta (decisión 17). */
+.card {
+  position: relative;
+}
+
+/* Hueco fijo para la imagen: la rejilla no salta mientras cargan las fotos. */
+.image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* El enlace del nombre cubre toda la tarjeta. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
