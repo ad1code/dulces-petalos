@@ -1,0 +1,21 @@
+# Local, fuera del repo público
+_privado/
+.claude/
+CLAUDE.md
+
+# Dependencias y compilados
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Entorno y sistema
+.env*
+*.local
+.DS_Store
+*.log
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea
