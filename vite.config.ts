@@ -1,9 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
+import { fakeApiPlugin } from './server/vitePlugin.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), fakeApiPlugin()],
   css: {
     // Clases en kebab-case en el CSS, leídas en camelCase desde TS (decisión 19).
     modules: { localsConvention: 'camelCaseOnly' },
