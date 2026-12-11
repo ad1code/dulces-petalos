@@ -1,7 +1,7 @@
 import { delay, http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { server } from '../test/server'
-import { getProduct, getProducts } from './client'
+import { getProduct, getProducts, REQUEST_TIMEOUT_MS } from './client'
 import { ContractError, NetworkError, NotFoundError } from './errors'
 
 describe('getProducts', () => {
@@ -95,5 +95,55 @@ describe('getProduct', () => {
     server.use(http.get('*/api/product/*', () => HttpResponse.json({ id: 'k3m9q' })))
 
     await expect(getProduct('k3m9q')).rejects.toBeInstanceOf(ContractError)
+  })
+})
+
+describe('petición que no responde', () => {
+  afterEach(() => vi.useRealTimers())
+
+  function hang(path: string) {
+    server.use(
+      http.get(path, async () => {
+        await delay('infinite')
+        return HttpResponse.json([])
+      }),
+    )
+  }
+
+  it('a los 10 segundos la lista se da por fallida como error de red', async () => {
+    hang('*/api/product')
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+
+    const request = getProducts()
+    const settled = expect(request).rejects.toThrow(
+      new NetworkError('El catálogo no respondió a tiempo'),
+    )
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS)
+
+    await settled
+  })
+
+  it('antes de los 10 segundos sigue esperando', async () => {
+    hang('*/api/product/:id')
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    let finished = false
+
+    getProduct('k3m9q').catch(() => {}).finally(() => (finished = true))
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS - 1)
+
+    expect(finished).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(finished).toBe(true)
+  })
+
+  it('cancelar desde fuera sigue siendo una cancelación, no un error de red', async () => {
+    hang('*/api/product')
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    const controller = new AbortController()
+
+    const request = getProducts(controller.signal)
+    controller.abort()
+
+    await expect(request).rejects.toMatchObject({ name: 'AbortError' })
   })
 })

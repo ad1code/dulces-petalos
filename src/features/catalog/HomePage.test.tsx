@@ -104,6 +104,15 @@ describe('home: listado de productos', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  it('si la API devuelve datos con otra forma, muestra el error con «Recargar»', async () => {
+    server.use(http.get('*/api/product', () => HttpResponse.json([{ id: 1, nombre: 'Rosa' }])))
+    renderHome()
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('No pudimos cargar el catálogo')
+    expect(within(alert).getByRole('button', { name: 'Recargar' })).toBeInTheDocument()
+  })
+
   it('el listado no tiene problemas de accesibilidad detectables', async () => {
     const { container } = renderHome()
     await screen.findByRole('list', { name: 'Plantas' })

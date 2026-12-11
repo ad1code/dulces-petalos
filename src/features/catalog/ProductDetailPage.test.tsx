@@ -88,6 +88,17 @@ describe('detalle: ficha de producto', () => {
   })
 })
 
+describe('detalle: respuesta que no cumple el contrato', () => {
+  it('muestra el error con «Recargar»', async () => {
+    server.use(http.get('*/api/product/:id', () => HttpResponse.json({ id: snakePlant.id })))
+    renderAt(`/product/${snakePlant.id}`)
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('No pudimos cargar la planta')
+    expect(within(alert).getByRole('button', { name: 'Recargar' })).toBeInTheDocument()
+  })
+})
+
 describe('detalle: cargando', () => {
   it('enseña un esqueleto oculto al lector y anuncia que carga', async () => {
     renderAt(`/product/${snakePlant.id}`)
