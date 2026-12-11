@@ -12,6 +12,7 @@ import { usePageTitle } from '../../lib/usePageTitle'
 import { careSheet } from './careSheet'
 import { ProductDetailSkeleton } from './Skeletons'
 import styles from './ProductDetailPage.module.css'
+import { ProductImage } from './ProductImage'
 import { useProduct } from './useProduct'
 
 // Detalle: IMAGE y DESCRIPTION del enunciado como ficha de tienda (decisión 20).
@@ -87,7 +88,7 @@ function ProductSheet({ product, titleRef }: SheetProps) {
 
   return (
     <article className={styles.detail}>
-      <img className={styles.image} src={product.imgUrl} alt={product.name} />
+      <ProductImage className={styles.image} src={product.imgUrl} name={product.name} />
       <div className={styles.sheet}>
         <div>
           <h1 ref={titleRef} className={styles.name} tabIndex={-1}>

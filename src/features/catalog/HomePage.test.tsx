@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
@@ -59,6 +59,18 @@ describe('home: listado de productos', () => {
     expect(within(card).queryByRole('img')).not.toBeInTheDocument()
     const text = card.textContent!
     expect(text.indexOf(first.name)).toBeLessThan(text.indexOf(formatPrice(first.price)))
+  })
+
+  it('si una foto no carga, la tarjeta lo dice y sigue teniendo nombre, precio y enlace', async () => {
+    renderHome()
+    const [first] = mockProducts
+    const card = (await screen.findByRole('heading', { name: first.name })).closest('li')!
+
+    fireEvent.error(card.querySelector('img')!)
+
+    expect(within(card).getByText('Imagen no disponible')).toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: first.name })).toBeInTheDocument()
+    expect(within(card).getByText(formatPrice(first.price).replace(/\s/g, ' '))).toBeInTheDocument()
   })
 
   it('el nombre enlaza al detalle por el id', async () => {

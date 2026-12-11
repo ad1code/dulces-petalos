@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
@@ -37,6 +37,16 @@ describe('detalle: ficha de producto', () => {
     expect(
       screen.getByText('Planta de 40 cm que se riega cada dos semanas y pide abono nitrogenado.'),
     ).toBeInTheDocument()
+  })
+
+  it('si la foto no carga, el resto de la ficha sigue ahí', async () => {
+    renderAt(`/product/${snakePlant.id}`)
+
+    fireEvent.error(await screen.findByRole('img', { name: 'Lengua de suegra' }))
+
+    expect(screen.getByRole('img', { name: 'Lengua de suegra (imagen no disponible)' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Lengua de suegra' })).toBeInTheDocument()
+    expect(screen.getByText('IVA incluido')).toBeInTheDocument()
   })
 
   it('las pills dicen qué dato es cada una al lector de pantalla', async () => {

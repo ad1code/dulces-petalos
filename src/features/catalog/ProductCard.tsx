@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import type { Product } from '../../api/product'
 import { formatPrice } from '../../lib/formatPrice'
 import styles from './ProductCard.module.css'
+import { ProductImage } from './ProductImage'
 
 type Props = {
   product: Product
@@ -15,7 +16,13 @@ type Props = {
 export function ProductCard({ product }: Props) {
   return (
     <div className={styles.card}>
-      <img className={styles.image} src={product.imgUrl} alt="" loading="lazy" decoding="async" />
+      <ProductImage
+        className={styles.image}
+        src={product.imgUrl}
+        name={product.name}
+        decorative
+        loading="lazy"
+      />
       <div className={styles.body}>
         <h2 className={styles.name}>
           <Link className={styles.link} to={`/product/${encodeURIComponent(product.id)}`}>
