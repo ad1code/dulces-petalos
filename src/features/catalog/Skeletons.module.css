@@ -1,0 +1,44 @@
+/* Bloques grises con la forma final del contenido: nada salta al llegar los datos. */
+.block {
+  background: var(--color-skeleton);
+  border-radius: var(--radius-sm);
+}
+
+/* Un brillo que recorre el bloque, solo si no se ha pedido reducir el movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  .block {
+    background: linear-gradient(
+      90deg,
+      var(--color-skeleton),
+      var(--color-skeleton-highlight),
+      var(--color-skeleton)
+    );
+    background-size: 200% 100%;
+    animation: shimmer var(--duration-shimmer) linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.card-image {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+}
+
+.detail-image {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-xl);
+}
+
+.line {
+  height: 1rem;
+  margin-top: var(--space-3);
+}
+
+.title {
+  height: 2.75rem;
+}

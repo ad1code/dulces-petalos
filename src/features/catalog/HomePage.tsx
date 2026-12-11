@@ -10,6 +10,7 @@ import { Corrections } from './Corrections'
 import styles from './HomePage.module.css'
 import { ProductGrid } from './ProductGrid'
 import { SearchBox } from './SearchBox'
+import { ProductGridSkeleton } from './Skeletons'
 import { searchProducts, type SearchResult } from './searchProducts'
 import { useProducts } from './useProducts'
 
@@ -31,7 +32,6 @@ function describeResult({ exact, suggestions }: SearchResult, query: string): st
   return `${plants(exact.length)} para «${text}»`
 }
 
-// Cargando en versión mínima: los esqueletos son del hito 4.
 export function HomePage() {
   const products = useProducts()
   const [query, setQuery] = useState('')
@@ -91,7 +91,7 @@ export function HomePage() {
         <p className="visually-hidden" role="status">
           {announcement}
         </p>
-        {products.status === 'loading' && <p aria-hidden="true">Cargando productos…</p>}
+        {products.status === 'loading' && <ProductGridSkeleton />}
         {products.status === 'error' && (
           <StateMessage
             title="No pudimos cargar el catálogo"

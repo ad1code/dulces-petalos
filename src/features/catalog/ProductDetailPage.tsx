@@ -10,6 +10,7 @@ import { formatPrice } from '../../lib/formatPrice'
 import { useFocusOnArrival } from '../../lib/useFocusOnArrival'
 import { usePageTitle } from '../../lib/usePageTitle'
 import { careSheet } from './careSheet'
+import { ProductDetailSkeleton } from './Skeletons'
 import styles from './ProductDetailPage.module.css'
 import { useProduct } from './useProduct'
 
@@ -43,7 +44,10 @@ export function ProductDetailPage() {
           <BackToCatalog />
         </div>
 
-        {product.status === 'loading' && <p role="status">Cargando la planta…</p>}
+        <p className="visually-hidden" role="status">
+          {product.status === 'loading' ? 'Cargando la planta…' : ''}
+        </p>
+        {product.status === 'loading' && <ProductDetailSkeleton />}
 
         {product.status === 'error' && (
           <StateMessage

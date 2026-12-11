@@ -78,6 +78,19 @@ describe('detalle: ficha de producto', () => {
   })
 })
 
+describe('detalle: cargando', () => {
+  it('enseña un esqueleto oculto al lector y anuncia que carga', async () => {
+    renderAt(`/product/${snakePlant.id}`)
+
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando la planta')
+    expect(screen.getByTestId('detail-skeleton')).toHaveAttribute('aria-hidden', 'true')
+
+    await screen.findByRole('heading', { level: 1, name: 'Lengua de suegra' })
+    expect(screen.queryByTestId('detail-skeleton')).not.toBeInTheDocument()
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+})
+
 describe('detalle: volver al catálogo', () => {
   it('llegando desde la app, vuelve atrás en el historial', async () => {
     renderAt('/una-ruta-anterior', `/product/${snakePlant.id}`)

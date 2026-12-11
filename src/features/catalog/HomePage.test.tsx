@@ -22,8 +22,13 @@ describe('home: listado de productos', () => {
     renderHome()
 
     expect(screen.getByRole('status')).toHaveTextContent('Cargando productos')
+    // Esqueletos con la forma final, ocultos al lector (ya lo dice la región de estado).
+    const skeleton = screen.getByTestId('grid-skeleton')
+    expect(skeleton).toHaveAttribute('aria-hidden', 'true')
+    expect(skeleton.querySelectorAll('li')).toHaveLength(8)
     const list = await screen.findByRole('list', { name: 'Plantas' })
     expect(within(list).getAllByRole('listitem')).toHaveLength(mockProducts.length)
+    expect(screen.queryByTestId('grid-skeleton')).not.toBeInTheDocument()
   })
 
   it('cada tarjeta tiene imagen, nombre, nombre científico y precio en formato español', async () => {
