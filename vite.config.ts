@@ -18,7 +18,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       // El umbral va donde está la lógica: capa de API, utilidades y hooks.
-      include: ['src/api/**/*.ts', 'src/lib/**/*.ts', 'src/**/use*.ts'],
+      include: ['src/api/**/*.ts', 'src/lib/**/*.ts', 'src/**/use*.ts', 'src/features/catalog/searchProducts.ts'],
       exclude: ['**/*.test.ts', '**/*.test.tsx'],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },
