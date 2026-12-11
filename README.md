@@ -55,6 +55,38 @@ En accesibilidad, `npm test` pasa axe-core en cada estado y comprueba que los co
 
 Hay 265 tests. La cobertura es del 99 % en la capa de API, las utilidades, los hooks y la lógica de búsqueda y de ficha, y `npm test` falla si baja del 80 %.
 
+## Cómo funciona
+
+La explicación completa, con los diagramas interactivos y enlaces a cada parte del código, está en [Cómo funciona Dulces Pétalos](https://ad1code.github.io/dulces-petalos/como-funciona.html).
+
+Al abrir una ficha en producción, Traefik (en Dokploy) termina el HTTPS y reenvía la petición al contenedor con `X-Forwarded-Proto` y `X-Forwarded-Host`. `server/production.ts` se la pasa a la API falsa; si la ruta no es suya, sirve el archivo de `dist/` o, en una ruta de la SPA, `index.html`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/peticion-ficha-dark.svg">
+  <img src="docs/diagramas/peticion-ficha-light.svg" alt="Diagrama de secuencia: el navegador pide /product/w5q6n, después /api/product/w5q6n y la foto, y cada petición pasa por Traefik y production.ts">
+</picture>
+
+La misma función, `handleFakeApiRequest`, responde en desarrollo (plugin de Vite), en los tests (MSW) y en producción (`server/production.ts`).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/entornos-api-dark.svg">
+  <img src="docs/diagramas/entornos-api-light.svg" alt="Diagrama de arquitectura: el plugin de Vite, MSW y production.ts llaman a la misma API falsa">
+</picture>
+
+El buscador trabaja en el navegador. Una planta es exacta si cada palabra escrita es el comienzo de una palabra de su nombre o de su nombre científico. Si no hay exactas, busca sugerencias con la fonética del español y con errores según la longitud de la palabra, y las ofrece como pills «¿Querías decir…?».
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/flujo-buscador-dark.svg">
+  <img src="docs/diagramas/flujo-buscador-light.svg" alt="Diagrama de flujo del buscador: normalizar, buscar exactas y, si no hay, sugerencias por fonética y errores, mostradas como pills">
+</picture>
+
+Cada push a `main` publica la app: Dokploy construye la imagen (con el build y los tests dentro) y la arranca detrás de Traefik.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/flujo-despliegue-dark.svg">
+  <img src="docs/diagramas/flujo-despliegue-light.svg" alt="Diagrama de flujo del despliegue: push a main, construcción de la imagen con tests, arranque del contenedor detrás de Traefik">
+</picture>
+
 ## Decisiones
 
 | Tema | Elegido | Por qué | Descartado |
