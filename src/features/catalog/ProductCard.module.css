@@ -1,18 +1,76 @@
-/* Solo lo estructural; el aspecto llega con la maqueta (decisión 17). */
 .card {
   position: relative;
+  height: 100%;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid transparent; /* delimita la tarjeta en modo de alto contraste */
+  border-radius: var(--radius-lg);
+
+  &:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Aro solo con teclado: el enlace estirado cubre la tarjeta. */
+  &:has(.link:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
 }
 
 /* Hueco fijo para la imagen: la rejilla no salta mientras cargan las fotos. */
 .image {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-background);
 }
 
-/* El enlace del nombre cubre toda la tarjeta. */
-.link::after {
-  content: '';
+.body {
+  padding: var(--space-3) var(--space-1) var(--space-1);
+}
+
+.name {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  /* El enlace del nombre cubre toda la tarjeta. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.scientific-name {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Etiqueta de precio colgada sobre la foto, como en las macetas de la tienda. */
+.price-tag {
   position: absolute;
-  inset: 0;
+  top: var(--space-6);
+  left: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  background: var(--color-price-tag);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  box-shadow: var(--shadow-tag);
+  font-weight: var(--font-weight-bold);
+  pointer-events: none; /* el clic llega al enlace que hay debajo */
 }

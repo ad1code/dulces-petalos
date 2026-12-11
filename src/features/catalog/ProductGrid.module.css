@@ -1,8 +1,8 @@
-/* Hasta 4 por fila, adaptándose al ancho (enunciado). Solo lo estructural. */
+/* Hasta 4 por fila, adaptándose al ancho (enunciado). */
 .product-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;

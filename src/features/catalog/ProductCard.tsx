@@ -9,27 +9,25 @@ type Props = {
 
 // ITEM del enunciado: imagen, nombre, nombre científico y precio.
 // El enlace va en el nombre (su texto accesible es solo el nombre) y se estira
-// con CSS para que toda la tarjeta sea pulsable.
+// con CSS para que toda la tarjeta sea pulsable. La foto lleva alt vacío: el
+// nombre está al lado y el lector de pantalla no lo repite. El precio va
+// después en el DOM para que se lea tras el nombre; el CSS lo cuelga sobre la foto.
 export function ProductCard({ product }: Props) {
   return (
-    <article className={styles.card}>
-      <img
-        className={styles.image}
-        src={product.imgUrl}
-        alt={product.name}
-        loading="lazy"
-        decoding="async"
-      />
-      <h2>
-        <Link className={styles.link} to={`/product/${encodeURIComponent(product.id)}`}>
-          {product.name}
-        </Link>
-      </h2>
-      <p>
-        {/* Nombre científico: latín y en cursiva, como manda la convención botánica. */}
-        <i lang="la">{product.binomialName}</i>
-      </p>
-      <p>{formatPrice(product.price)}</p>
-    </article>
+    <div className={styles.card}>
+      <img className={styles.image} src={product.imgUrl} alt="" loading="lazy" decoding="async" />
+      <div className={styles.body}>
+        <h2 className={styles.name}>
+          <Link className={styles.link} to={`/product/${encodeURIComponent(product.id)}`}>
+            {product.name}
+          </Link>
+        </h2>
+        <p className={styles.scientificName}>
+          {/* Nombre científico: latín y en cursiva, como manda la convención botánica. */}
+          <i lang="la">{product.binomialName}</i>
+        </p>
+      </div>
+      <p className={styles.priceTag}>{formatPrice(product.price)}</p>
+    </div>
   )
 }

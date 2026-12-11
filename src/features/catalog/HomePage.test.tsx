@@ -30,16 +30,30 @@ describe('home: listado de productos', () => {
     renderHome()
     const [first] = mockProducts
 
-    const card = (await screen.findByRole('heading', { name: first.name })).closest('article')!
+    const card = (await screen.findByRole('heading', { name: first.name })).closest('li')!
 
-    expect(within(card).getByRole('img', { name: first.name })).toHaveAttribute(
+    // La foto es decorativa en la tarjeta (alt vacío): el nombre ya está al lado.
+    expect(card.querySelector('img')).toHaveAttribute(
       'src',
       expect.stringMatching(new RegExp(`/images/${first.imageFile}$`)),
     )
+    expect(card.querySelector('img')).toHaveAttribute('alt', '')
     expect(within(card).getByText(first.binomialName)).toHaveAttribute('lang', 'la')
     // Testing Library normaliza el texto de la página (el espacio U+00A0 pasa a
     // espacio normal), pero no la cadena buscada: se normaliza igual aquí.
     expect(within(card).getByText(formatPrice(first.price).replace(/\s/g, ' '))).toBeInTheDocument()
+  })
+
+  it('cada tarjeta expone un solo enlace y el lector oye el nombre antes que el precio', async () => {
+    renderHome()
+    const [first] = mockProducts
+
+    const card = (await screen.findByRole('heading', { name: first.name })).closest('li')!
+
+    expect(within(card).getAllByRole('link')).toHaveLength(1)
+    expect(within(card).queryByRole('img')).not.toBeInTheDocument()
+    const text = card.textContent!
+    expect(text.indexOf(first.name)).toBeLessThan(text.indexOf(formatPrice(first.price)))
   })
 
   it('el nombre enlaza al detalle por el id', async () => {
@@ -60,14 +74,14 @@ describe('home: listado de productos', () => {
     expect(await screen.findByRole('heading', { name: 'Detalle del producto' })).toBeInTheDocument()
   })
 
-  it('si falla la red, «Reintentar» vuelve a pedir y muestra la lista', async () => {
+  it('si falla la red, «Recargar» vuelve a pedir y muestra la lista', async () => {
     server.use(http.get('*/api/product', () => HttpResponse.error(), { once: true }))
     renderHome()
 
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent('No se pudieron cargar los productos')
+    expect(alert).toHaveTextContent('No pudimos cargar el catálogo')
 
-    await userEvent.click(within(alert).getByRole('button', { name: 'Reintentar' }))
+    await userEvent.click(within(alert).getByRole('button', { name: 'Recargar' }))
 
     expect(await screen.findByRole('list')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()

@@ -1,19 +1,21 @@
+import styles from './HomePage.module.css'
 import { ProductGrid } from './ProductGrid'
 import { useProducts } from './useProducts'
 
-// Cargando y error en versión mínima: el tratamiento completo es del hito 4.
+// Cargando en versión mínima: los esqueletos y los anuncios son del hito 4.
 export function HomePage() {
   const products = useProducts()
 
   return (
-    <main>
-      <h1>Catálogo</h1>
+    <main className={styles.page}>
+      <h1 className={styles.title}>Catálogo</h1>
       {products.status === 'loading' && <p role="status">Cargando productos…</p>}
       {products.status === 'error' && (
-        <div role="alert">
-          <p>No se pudieron cargar los productos.</p>
-          <button type="button" onClick={products.retry}>
-            Reintentar
+        <div className={styles.stateMessage} role="alert">
+          <h2 className={styles.stateTitle}>No pudimos cargar el catálogo</h2>
+          <p className={styles.stateText}>Parece un problema de conexión. Pulsa para recargar.</p>
+          <button className={styles.button} type="button" onClick={products.retry}>
+            Recargar
           </button>
         </div>
       )}
