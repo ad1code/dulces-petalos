@@ -7,13 +7,22 @@
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  /* Arriba y no centrado: al aparecer las pills, el título no se mueve. */
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
 
+.search-area {
+  width: min(100%, 25rem);
+}
+
 .title {
+  display: flex;
+  align-items: center;
+  /* La altura del buscador: título y campo quedan alineados. */
+  min-height: calc(var(--target-min) + 2 * var(--space-2) + 4px);
   margin: 0;
   font-size: var(--text-display);
   font-weight: var(--font-weight-heavy);
@@ -44,6 +53,10 @@
 .state-text {
   margin: 0 0 var(--space-4);
   color: var(--color-muted);
+}
+
+.state-text:last-child {
+  margin-bottom: 0;
 }
 
 .button {

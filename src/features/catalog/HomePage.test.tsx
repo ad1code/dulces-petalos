@@ -180,4 +180,50 @@ describe('home: buscador', () => {
     await userEvent.type(input, 'cactus')
     await expectNoAxeViolations(container)
   })
+
+  it('si no hay exactas, ofrece pills de corrección al dejar de escribir', async () => {
+    const { input } = await renderLoaded()
+
+    await userEvent.type(input, 'yedras')
+    expect(screen.queryByRole('button', { name: 'Hiedra' })).not.toBeInTheDocument()
+
+    const pills = await screen.findByRole('list', { name: '¿Querías decir…?' })
+    const labels = within(pills).getAllByRole('button').map((pill) => pill.textContent)
+    expect(labels).toEqual(['Hiedra'])
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Sin resultados para «yedras». ¿Querías decir: Hiedra?',
+      ),
+    )
+  })
+
+  it('pulsar una pill corrige la búsqueda, enseña la planta y devuelve el foco al campo', async () => {
+    const { input } = await renderLoaded()
+    await userEvent.type(input, 'bontsai')
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Bonsái de ficus' }))
+
+    expect(input).toHaveValue('Bonsái de ficus')
+    expect(input).toHaveFocus()
+    expect(screen.queryByRole('list', { name: '¿Querías decir…?' })).not.toBeInTheDocument()
+    const list = screen.getByRole('list')
+    expect(within(list).getByRole('heading', { name: 'Bonsái de ficus' })).toBeInTheDocument()
+  })
+
+  it('con coincidencias exactas no hay pills', async () => {
+    const { input } = await renderLoaded()
+
+    await userEvent.type(input, 'ficus')
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('3 plantas'))
+
+    expect(screen.queryByRole('list', { name: '¿Querías decir…?' })).not.toBeInTheDocument()
+  })
+
+  it('las pills no tienen problemas de accesibilidad detectables', async () => {
+    const { container, input } = await renderLoaded()
+    await userEvent.type(input, 'yedras')
+    await screen.findByRole('list', { name: '¿Querías decir…?' })
+
+    await expectNoAxeViolations(container)
+  })
 })
