@@ -4,6 +4,11 @@ Catálogo web de una floristería: un listado de plantas con un buscador que ent
 
 **App publicada:** https://flores.adicodev.com
 
+| | Escritorio (1440 px) | Móvil (390 px) |
+|---|---|---|
+| Listado | <img src="docs/capturas/listado-1440.jpeg" alt="Listado de plantas en escritorio, cuatro por fila, con el buscador arriba" width="480"> | <img src="docs/capturas/listado-390.jpeg" alt="Listado de plantas en móvil, una por fila" width="180"> |
+| Detalle | <img src="docs/capturas/detalle-1440.jpeg" alt="Ficha de la lengua de suegra en escritorio: foto a la izquierda y datos a la derecha" width="480"> | <img src="docs/capturas/detalle-390.jpeg" alt="Ficha de la lengua de suegra en móvil" width="180"> |
+
 ## Índice
 - [Arrancar](#arrancar)
 - [Qué cumple del enunciado](#qué-cumple-del-enunciado)
