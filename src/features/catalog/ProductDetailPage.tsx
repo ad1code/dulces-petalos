@@ -58,7 +58,7 @@ export function ProductDetailPage() {
             isError
             action={<Button onClick={handleRetry}>Recargar</Button>}
           >
-            Parece un problema de conexión. Pulsa para recargar.
+            Algo falló al traer los datos. Pulsa para recargar.
           </StateMessage>
         )}
 

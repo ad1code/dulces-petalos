@@ -99,7 +99,7 @@ export function HomePage() {
             isError
             action={<Button onClick={handleRetry}>Recargar</Button>}
           >
-            Parece un problema de conexión. Pulsa para recargar.
+            Algo falló al traer los datos. Pulsa para recargar.
           </StateMessage>
         )}
         {result && result.exact.length > 0 && <ProductGrid products={result.exact} />}

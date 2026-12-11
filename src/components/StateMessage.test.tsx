@@ -7,7 +7,7 @@ describe('StateMessage', () => {
   it('un error se anuncia al aparecer y lleva su acción', () => {
     render(
       <StateMessage title="No pudimos cargar" headingLevel={2} isError action={<Button>Recargar</Button>}>
-        Parece un problema de conexión.
+        Algo falló al traer los datos.
       </StateMessage>,
     )
 
