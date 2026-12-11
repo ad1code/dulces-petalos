@@ -125,7 +125,7 @@ Se usó un asistente de IA para proponer opciones, escribir código y revisar. C
 ## Estructura del código
 
 ```
-server/                 API falsa: datos, imágenes y el manejador del contrato
+server/                 API falsa (datos, imágenes y el manejador del contrato) y servidor de producción
 src/api/                cliente tipado, validación del contrato y errores con nombre
 src/features/catalog/   listado, detalle, buscador, ficha y sus hooks
 src/components/         piezas compartidas: header, mensajes de estado, botones
@@ -135,6 +135,8 @@ src/test/               configuración de tests, MSW y la batería de búsquedas
 ```
 
 Cada test vive junto a su archivo (`*.test.ts(x)`).
+
+En producción, el `Dockerfile` construye la app y pasa los tests en una primera etapa; la imagen final solo lleva `dist/`, el servidor con sus imágenes y Node, que arranca `server/production.ts`: sirve la API, los archivos de la app y devuelve la app en cualquier otra ruta.
 
 ## Créditos y licencia
 
