@@ -31,7 +31,12 @@
 
 .detail-image {
   aspect-ratio: 4 / 5;
+  max-height: 55svh; /* como la foto de la ficha en una columna */
   border-radius: var(--radius-xl);
+
+  @media (min-width: 56rem) {
+    max-height: none;
+  }
 }
 
 .line {

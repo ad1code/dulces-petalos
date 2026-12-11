@@ -24,11 +24,17 @@
 
 .image {
   width: 100%;
-  height: 100%;
   aspect-ratio: 4 / 5;
+  /* En una columna, la foto no llena la pantalla: el nombre y el precio asoman. */
+  max-height: 55svh;
   object-fit: cover;
   border-radius: var(--radius-xl);
   background: var(--color-surface);
+
+  @media (min-width: 56rem) {
+    height: 100%;
+    max-height: none;
+  }
 }
 
 .sheet {
