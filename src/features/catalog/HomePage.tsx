@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import { Header } from '../../components/Header'
 import type { Product } from '../../api/product'
 import { useDebouncedValue } from '../../lib/useDebouncedValue'
+import { useFocusOnArrival } from '../../lib/useFocusOnArrival'
+import { usePageTitle } from '../../lib/usePageTitle'
 import { Corrections } from './Corrections'
 import styles from './HomePage.module.css'
 import { ProductGrid } from './ProductGrid'
@@ -33,6 +35,8 @@ export function HomePage() {
   const [query, setQuery] = useState('')
   const settledQuery = useDebouncedValue(query, SETTLE_DELAY_MS)
   const inputRef = useRef<HTMLInputElement>(null)
+  const titleRef = useFocusOnArrival<HTMLHeadingElement>(true)
+  usePageTitle('Catálogo')
 
   const isSuccess = products.status === 'success'
   const result = isSuccess ? searchProducts(products.products, query) : undefined
@@ -47,6 +51,12 @@ export function HomePage() {
         ? describeResult(settled, settledQuery)
         : ''
 
+  // «Recargar» desaparece al pedir de nuevo: el foco va al título.
+  function handleRetry() {
+    products.retry()
+    titleRef.current?.focus({ preventScroll: true })
+  }
+
   // El botón pulsado desaparece al cambiar la búsqueda: el foco vuelve al campo.
   function changeQueryAndFocus(value: string) {
     setQuery(value)
@@ -58,7 +68,9 @@ export function HomePage() {
       <Header crumbs={[{ label: 'Catálogo' }]} />
       <main className={styles.page}>
         <div className={styles.toolbar}>
-          <h1 className={styles.title}>Catálogo</h1>
+          <h1 ref={titleRef} className={styles.title} tabIndex={-1}>
+            Catálogo
+          </h1>
           <div className={styles.searchArea}>
             <SearchBox
               value={query}
@@ -82,7 +94,7 @@ export function HomePage() {
           <div className={styles.stateMessage} role="alert">
             <h2 className={`${styles.stateTitle} ${styles.isError}`}>No pudimos cargar el catálogo</h2>
             <p className={styles.stateText}>Parece un problema de conexión. Pulsa para recargar.</p>
-            <button className={styles.button} type="button" onClick={products.retry}>
+            <button className={styles.button} type="button" onClick={handleRetry}>
               Recargar
             </button>
           </div>

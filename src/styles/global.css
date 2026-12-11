@@ -44,3 +44,8 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Los títulos reciben el foco por código al cambiar de pantalla: sin aro. */
+[tabindex='-1']:focus {
+  outline: none;
+}
