@@ -9,6 +9,17 @@ Catálogo web de una floristería: un listado de plantas con un buscador que ent
 | Listado | <img src="docs/capturas/listado-1440.jpeg" alt="Listado de plantas en escritorio, cuatro por fila, con el buscador arriba" width="480"> | <img src="docs/capturas/listado-390.jpeg" alt="Listado de plantas en móvil, una por fila" width="180"> |
 | Detalle | <img src="docs/capturas/detalle-1440.jpeg" alt="Ficha de la lengua de suegra en escritorio: foto a la izquierda y datos a la derecha" width="480"> | <img src="docs/capturas/detalle-390.jpeg" alt="Ficha de la lengua de suegra en móvil" width="180"> |
 
+**Las consultas a la API son peticiones reales.** Cada una se ve en la pestaña de red del navegador y deja una línea en los registros del servidor. Esto es lo que registró el contenedor en producción al pedir un id que no existe y, después, abrir una ficha en el navegador (11-12-2026, hora UTC):
+
+```
+10:43:14 GET /api/product/no-existe 404 2ms ← un id que no existe vuelve con 404
+10:43:42 GET /product/k3m9q 200 2ms         ← el navegador pide la ruta de la ficha
+10:43:42 GET /api/product/k3m9q 200 1ms     ← la app pide los datos a la API
+10:43:42 GET /images/monstera.webp 200 3ms  ← y la foto a la que apunta imgUrl
+```
+
+Los `.js` y `.css` no aparecen en esa visita porque el navegador los sirve de su caché. Las líneas `HEAD /api/product`, cada 30 segundos, son la comprobación de salud del contenedor.
+
 ## Índice
 - [Arrancar](#arrancar)
 - [Qué cumple del enunciado](#qué-cumple-del-enunciado)
