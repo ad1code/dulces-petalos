@@ -73,6 +73,14 @@ export function ProductDetailPage() {
         )}
 
         {product.status === 'success' && <ProductSheet product={product.product} titleRef={titleRef} />}
+
+        {/* Segundo «Volver»: el foco llega al título al entrar y el de arriba queda
+            detrás; con este, Tab sigue teniendo salida. */}
+        {product.status !== 'loading' && (
+          <div className={styles.footer}>
+            <BackToCatalog />
+          </div>
+        )}
       </main>
     </>
   )

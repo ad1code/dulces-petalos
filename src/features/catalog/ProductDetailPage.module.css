@@ -10,6 +10,10 @@
   margin-bottom: var(--space-4);
 }
 
+.footer {
+  margin-top: var(--space-8);
+}
+
 /* Foto y ficha a la misma altura en escritorio; una encima de otra en móvil. */
 .detail {
   display: grid;

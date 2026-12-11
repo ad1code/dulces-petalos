@@ -52,7 +52,7 @@ describe('foco al cambiar de pantalla', () => {
     await userEvent.click(await screen.findByRole('link', { name: first.name }))
     await screen.findByRole('heading', { level: 1, name: first.name })
 
-    await userEvent.click(screen.getByRole('link', { name: 'Volver al catálogo' }))
+    await userEvent.click(screen.getAllByRole('link', { name: 'Volver al catálogo' })[0])
 
     const title = await screen.findByRole('heading', { level: 1, name: 'Catálogo' })
     await waitFor(() => expect(title).toHaveFocus())

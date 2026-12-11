@@ -116,7 +116,7 @@ describe('detalle: volver al catálogo', () => {
   it('llegando desde la app, vuelve atrás en el historial', async () => {
     renderAt('/una-ruta-anterior', `/product/${snakePlant.id}`)
 
-    await userEvent.click(screen.getByRole('link', { name: 'Volver al catálogo' }))
+    await userEvent.click(screen.getAllByRole('link', { name: 'Volver al catálogo' })[0])
 
     // Volvió a la entrada anterior, no a la home: prueba que usa el historial.
     expect(await screen.findByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
@@ -125,9 +125,23 @@ describe('detalle: volver al catálogo', () => {
   it('entrando por URL, sin historial de la app, va al listado', async () => {
     renderAt(`/product/${snakePlant.id}`)
 
-    await userEvent.click(screen.getByRole('link', { name: 'Volver al catálogo' }))
+    await userEvent.click(screen.getAllByRole('link', { name: 'Volver al catálogo' })[0])
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Catálogo' })).toBeInTheDocument()
+  })
+})
+
+describe('detalle: teclado', () => {
+  it('desde el título, Tab llega a «Volver al catálogo» de abajo', async () => {
+    renderAt(`/product/${snakePlant.id}`)
+    const title = await screen.findByRole('heading', { level: 1, name: 'Lengua de suegra' })
+    title.focus()
+
+    await userEvent.tab()
+
+    const links = screen.getAllByRole('link', { name: 'Volver al catálogo' })
+    expect(links).toHaveLength(2)
+    expect(links[1]).toHaveFocus()
   })
 })
 
