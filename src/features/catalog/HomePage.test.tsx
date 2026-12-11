@@ -22,7 +22,7 @@ describe('home: listado de productos', () => {
     renderHome()
 
     expect(screen.getByRole('status')).toHaveTextContent('Cargando productos')
-    const list = await screen.findByRole('list')
+    const list = await screen.findByRole('list', { name: 'Plantas' })
     expect(within(list).getAllByRole('listitem')).toHaveLength(mockProducts.length)
   })
 
@@ -83,13 +83,13 @@ describe('home: listado de productos', () => {
 
     await userEvent.click(within(alert).getByRole('button', { name: 'Recargar' }))
 
-    expect(await screen.findByRole('list')).toBeInTheDocument()
+    expect(await screen.findByRole('list', { name: 'Plantas' })).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it('el listado no tiene problemas de accesibilidad detectables', async () => {
     const { container } = renderHome()
-    await screen.findByRole('list')
+    await screen.findByRole('list', { name: 'Plantas' })
 
     await expectNoAxeViolations(container)
   })
@@ -106,7 +106,7 @@ describe('home: listado de productos', () => {
 describe('home: buscador', () => {
   async function renderLoaded() {
     const view = renderHome()
-    await screen.findByRole('list')
+    await screen.findByRole('list', { name: 'Plantas' })
     const input = within(screen.getByRole('search')).getByRole('searchbox', {
       name: 'Buscar por nombre o nombre científico',
     })
@@ -118,7 +118,7 @@ describe('home: buscador', () => {
 
     await userEvent.type(input, 'ficus')
 
-    const items = within(screen.getByRole('list')).getAllByRole('listitem')
+    const items = within(screen.getByRole('list', { name: 'Plantas' })).getAllByRole('listitem')
     expect(items.map((item) => within(item).getByRole('heading').textContent)).toEqual([
       'Bonsái de ficus',
       'Ficus lira',
@@ -131,7 +131,7 @@ describe('home: buscador', () => {
 
     await userEvent.type(input, 'yedras')
 
-    expect(screen.queryByRole('list')).not.toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'Plantas' })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'No encontramos «yedras»' })).toBeInTheDocument()
   })
 
@@ -144,7 +144,7 @@ describe('home: buscador', () => {
     expect(input).toHaveValue('')
     expect(input).toHaveFocus()
     expect(screen.queryByRole('button', { name: 'Borrar' })).not.toBeInTheDocument()
-    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(
+    expect(within(screen.getByRole('list', { name: 'Plantas' })).getAllByRole('listitem')).toHaveLength(
       mockProducts.length,
     )
   })
@@ -206,7 +206,7 @@ describe('home: buscador', () => {
     expect(input).toHaveValue('Bonsái de ficus')
     expect(input).toHaveFocus()
     expect(screen.queryByRole('list', { name: '¿Querías decir…?' })).not.toBeInTheDocument()
-    const list = screen.getByRole('list')
+    const list = screen.getByRole('list', { name: 'Plantas' })
     expect(within(list).getByRole('heading', { name: 'Bonsái de ficus' })).toBeInTheDocument()
   })
 

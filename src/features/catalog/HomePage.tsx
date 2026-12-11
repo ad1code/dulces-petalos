@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Header } from '../../components/Header'
 import type { Product } from '../../api/product'
 import { useDebouncedValue } from '../../lib/useDebouncedValue'
 import { Corrections } from './Corrections'
@@ -53,46 +54,49 @@ export function HomePage() {
   }
 
   return (
-    <main className={styles.page}>
-      <div className={styles.toolbar}>
-        <h1 className={styles.title}>Catálogo</h1>
-        <div className={styles.searchArea}>
-          <SearchBox
-            value={query}
-            onChange={setQuery}
-            onClear={() => changeQueryAndFocus('')}
-            inputRef={inputRef}
-          />
-          {corrections.length > 0 && (
-            <Corrections
-              suggestions={corrections}
-              onPick={(product: Product) => changeQueryAndFocus(product.name)}
+    <>
+      <Header crumbs={[{ label: 'Catálogo' }]} />
+      <main className={styles.page}>
+        <div className={styles.toolbar}>
+          <h1 className={styles.title}>Catálogo</h1>
+          <div className={styles.searchArea}>
+            <SearchBox
+              value={query}
+              onChange={setQuery}
+              onClear={() => changeQueryAndFocus('')}
+              inputRef={inputRef}
             />
-          )}
+            {corrections.length > 0 && (
+              <Corrections
+                suggestions={corrections}
+                onPick={(product: Product) => changeQueryAndFocus(product.name)}
+              />
+            )}
+          </div>
         </div>
-      </div>
-      <p className="visually-hidden" role="status">
-        {announcement}
-      </p>
-      {products.status === 'loading' && <p aria-hidden="true">Cargando productos…</p>}
-      {products.status === 'error' && (
-        <div className={styles.stateMessage} role="alert">
-          <h2 className={`${styles.stateTitle} ${styles.isError}`}>No pudimos cargar el catálogo</h2>
-          <p className={styles.stateText}>Parece un problema de conexión. Pulsa para recargar.</p>
-          <button className={styles.button} type="button" onClick={products.retry}>
-            Recargar
-          </button>
-        </div>
-      )}
-      {result && result.exact.length > 0 && <ProductGrid products={result.exact} />}
-      {result && result.exact.length === 0 && (
-        <div className={styles.stateMessage}>
-          <h2 className={styles.stateTitle}>No encontramos «{query.trim()}»</h2>
-          <p className={styles.stateText}>
-            Revisa cómo está escrito o prueba con el nombre científico.
-          </p>
-        </div>
-      )}
-    </main>
+        <p className="visually-hidden" role="status">
+          {announcement}
+        </p>
+        {products.status === 'loading' && <p aria-hidden="true">Cargando productos…</p>}
+        {products.status === 'error' && (
+          <div className={styles.stateMessage} role="alert">
+            <h2 className={`${styles.stateTitle} ${styles.isError}`}>No pudimos cargar el catálogo</h2>
+            <p className={styles.stateText}>Parece un problema de conexión. Pulsa para recargar.</p>
+            <button className={styles.button} type="button" onClick={products.retry}>
+              Recargar
+            </button>
+          </div>
+        )}
+        {result && result.exact.length > 0 && <ProductGrid products={result.exact} />}
+        {result && result.exact.length === 0 && (
+          <div className={styles.stateMessage}>
+            <h2 className={styles.stateTitle}>No encontramos «{query.trim()}»</h2>
+            <p className={styles.stateText}>
+              Revisa cómo está escrito o prueba con el nombre científico.
+            </p>
+          </div>
+        )}
+      </main>
+    </>
   )
 }

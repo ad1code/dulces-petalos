@@ -1,0 +1,52 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-page) 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo-icon {
+  color: var(--color-accent);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* El separador es decorativo: «/ ''» lo deja fuera del nombre accesible. */
+.crumb + .crumb::before {
+  content: '›';
+  content: '›' / '';
+  margin-right: var(--space-2);
+}
+
+.crumb-link {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+}
