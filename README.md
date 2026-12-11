@@ -2,7 +2,7 @@
 
 Catálogo web de una floristería: un listado de plantas con un buscador que entiende cómo escribe la gente y una ficha por planta con sus cuidados en español claro. SPA con React, TypeScript y Vite, hecha como prueba técnica.
 
-**App publicada:** pendiente de enlazar.
+**App publicada:** https://flores.adicodev.com
 
 ## Índice
 - [Arrancar](#arrancar)
