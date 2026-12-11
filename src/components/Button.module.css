@@ -1,0 +1,22 @@
+/* Botón con contorno y forma de píldora. Lo comparten los botones y los
+   enlaces que hacen de botón («Recargar», «Volver al catálogo»). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}

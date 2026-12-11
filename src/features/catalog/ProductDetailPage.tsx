@@ -3,7 +3,9 @@ import { useState, type Ref } from 'react'
 import type { Product } from '../../api/product'
 import { useParams } from 'react-router'
 import { BackToCatalog } from '../../components/BackToCatalog'
+import { Button } from '../../components/Button'
 import { Header } from '../../components/Header'
+import { StateMessage } from '../../components/StateMessage'
 import { formatPrice } from '../../lib/formatPrice'
 import { useFocusOnArrival } from '../../lib/useFocusOnArrival'
 import { usePageTitle } from '../../lib/usePageTitle'
@@ -38,32 +40,31 @@ export function ProductDetailPage() {
       <Header crumbs={[{ label: 'Catálogo', to: '/' }, { label: crumb }]} />
       <main className={styles.page}>
         <div className={styles.toolbar}>
-          <BackToCatalog className={styles.button} />
+          <BackToCatalog />
         </div>
 
         {product.status === 'loading' && <p role="status">Cargando la planta…</p>}
 
         {product.status === 'error' && (
-          <div className={styles.stateMessage} role="alert">
-            <h1 ref={titleRef} className={`${styles.stateTitle} ${styles.isError}`} tabIndex={-1}>
-              No pudimos cargar la planta
-            </h1>
-            <p className={styles.stateText}>Parece un problema de conexión. Pulsa para recargar.</p>
-            <button className={styles.button} type="button" onClick={handleRetry}>
-              Recargar
-            </button>
-          </div>
+          <StateMessage
+            title="No pudimos cargar la planta"
+            headingLevel={1}
+            headingRef={titleRef}
+            isError
+            action={<Button onClick={handleRetry}>Recargar</Button>}
+          >
+            Parece un problema de conexión. Pulsa para recargar.
+          </StateMessage>
         )}
 
         {product.status === 'not-found' && (
-          <div className={styles.stateMessage}>
-            <h1 ref={titleRef} className={styles.stateTitle} tabIndex={-1}>
-              Esta planta no está en el catálogo
-            </h1>
-            <p className={styles.stateText}>
-              Puede que el enlace esté mal escrito o que ya no la tengamos.
-            </p>
-          </div>
+          <StateMessage
+            title="Esta planta no está en el catálogo"
+            headingLevel={1}
+            headingRef={titleRef}
+          >
+            Puede que el enlace esté mal escrito o que ya no la tengamos.
+          </StateMessage>
         )}
 
         {product.status === 'success' && <ProductSheet product={product.product} titleRef={titleRef} />}

@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
+import { Button } from '../../components/Button'
 import { Header } from '../../components/Header'
+import { StateMessage } from '../../components/StateMessage'
 import type { Product } from '../../api/product'
 import { useDebouncedValue } from '../../lib/useDebouncedValue'
 import { useFocusOnArrival } from '../../lib/useFocusOnArrival'
@@ -91,22 +93,20 @@ export function HomePage() {
         </p>
         {products.status === 'loading' && <p aria-hidden="true">Cargando productos…</p>}
         {products.status === 'error' && (
-          <div className={styles.stateMessage} role="alert">
-            <h2 className={`${styles.stateTitle} ${styles.isError}`}>No pudimos cargar el catálogo</h2>
-            <p className={styles.stateText}>Parece un problema de conexión. Pulsa para recargar.</p>
-            <button className={styles.button} type="button" onClick={handleRetry}>
-              Recargar
-            </button>
-          </div>
+          <StateMessage
+            title="No pudimos cargar el catálogo"
+            headingLevel={2}
+            isError
+            action={<Button onClick={handleRetry}>Recargar</Button>}
+          >
+            Parece un problema de conexión. Pulsa para recargar.
+          </StateMessage>
         )}
         {result && result.exact.length > 0 && <ProductGrid products={result.exact} />}
         {result && result.exact.length === 0 && (
-          <div className={styles.stateMessage}>
-            <h2 className={styles.stateTitle}>No encontramos «{query.trim()}»</h2>
-            <p className={styles.stateText}>
-              Revisa cómo está escrito o prueba con el nombre científico.
-            </p>
-          </div>
+          <StateMessage title={`No encontramos «${query.trim()}»`} headingLevel={2}>
+            Revisa cómo está escrito o prueba con el nombre científico.
+          </StateMessage>
         )}
       </main>
     </>

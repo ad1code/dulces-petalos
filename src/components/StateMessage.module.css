@@ -1,0 +1,28 @@
+.state-message {
+  max-width: 40rem;
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid transparent; /* delimita el bloque en modo de alto contraste */
+  border-radius: var(--radius-lg);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.is-error .title {
+  color: var(--color-danger);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.action {
+  margin-top: var(--space-4);
+}

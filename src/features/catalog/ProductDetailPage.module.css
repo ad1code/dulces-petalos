@@ -10,27 +10,6 @@
   margin-bottom: var(--space-4);
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--target-min);
-  padding: var(--space-2) var(--space-5);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  border: 2px solid var(--color-accent);
-  border-radius: var(--radius-pill);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-  }
-}
-
 /* Foto y ficha a la misma altura en escritorio; una encima de otra en móvil. */
 .detail {
   display: grid;
@@ -127,32 +106,4 @@
   & svg {
     color: var(--color-accent);
   }
-}
-
-.state-message {
-  max-width: 40rem;
-  padding: var(--space-8);
-  background: var(--color-surface);
-  border: 1px solid transparent;
-  border-radius: var(--radius-lg);
-}
-
-.state-title {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-2xl);
-  font-weight: var(--font-weight-heavy);
-  line-height: 1.1;
-}
-
-.is-error {
-  color: var(--color-danger);
-}
-
-.state-text {
-  margin: 0 0 var(--space-4);
-  color: var(--color-muted);
-}
-
-.state-text:last-child {
-  margin-bottom: 0;
 }
