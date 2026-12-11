@@ -1,0 +1,15 @@
+# Se instalan y se generan dentro de la imagen
+node_modules
+dist
+coverage
+
+# Privado y local: no entra en la imagen aunque se construya desde esta carpeta
+_privado
+.claude
+CLAUDE.md
+.git
+.env*
+*.log
+.DS_Store
+.vscode
+.idea
