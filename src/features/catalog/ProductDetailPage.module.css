@@ -55,6 +55,8 @@
 .sheet {
   display: flex;
   flex-direction: column;
+  /* Mide lo que la foto; el contenido va centrado en vertical, sin hueco abajo. */
+  justify-content: center;
   gap: var(--space-5);
   padding: clamp(var(--space-5), 3vw, var(--space-8));
   background: var(--color-surface);
