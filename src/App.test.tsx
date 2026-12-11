@@ -19,10 +19,13 @@ describe('rutas de la SPA', () => {
     expect(screen.getByRole('heading', { name: 'Catálogo' })).toBeInTheDocument()
   })
 
-  it('/product/:id muestra el detalle', () => {
+  it('/product/:id muestra el detalle de ese id', async () => {
     renderAt('/product/abc')
 
-    expect(screen.getByRole('heading', { name: 'Detalle del producto' })).toBeInTheDocument()
+    // «abc» no existe en el mock: llega a la pantalla de detalle y esta lo dice.
+    expect(
+      await screen.findByRole('heading', { name: 'Esta planta no está en el catálogo' }),
+    ).toBeInTheDocument()
   })
 
   it('una ruta desconocida muestra «página no encontrada» con enlace al catálogo', () => {

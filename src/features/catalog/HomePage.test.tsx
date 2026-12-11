@@ -71,7 +71,7 @@ describe('home: listado de productos', () => {
 
     await userEvent.click(await screen.findByRole('link', { name: first.name }))
 
-    expect(await screen.findByRole('heading', { name: 'Detalle del producto' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: first.name })).toBeInTheDocument()
   })
 
   it('si falla la red, «Recargar» vuelve a pedir y muestra la lista', async () => {
