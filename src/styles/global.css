@@ -1,4 +1,12 @@
-/* Base mínima. El aspecto llega con los tokens de la maqueta (decisión 17). */
+/* Base de la app: fuente alojada en el repo, color y foco global (decisión 17). */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/onest-latin-variable.woff2') format('woff2');
+}
+
 *,
 *::before,
 *::after {
@@ -7,9 +15,32 @@
 
 body {
   margin: 0;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
 }
 
 img {
   display: block;
   max-width: 100%;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Visible solo para lectores de pantalla. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
