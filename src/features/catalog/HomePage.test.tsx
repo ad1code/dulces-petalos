@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
@@ -99,6 +99,85 @@ describe('home: listado de productos', () => {
     const { container } = renderHome()
     await screen.findByRole('alert')
 
+    await expectNoAxeViolations(container)
+  })
+})
+
+describe('home: buscador', () => {
+  async function renderLoaded() {
+    const view = renderHome()
+    await screen.findByRole('list')
+    const input = within(screen.getByRole('search')).getByRole('searchbox', {
+      name: 'Buscar por nombre o nombre científico',
+    })
+    return { ...view, input }
+  }
+
+  it('filtra la lista al escribir, sin pulsar Intro', async () => {
+    const { input } = await renderLoaded()
+
+    await userEvent.type(input, 'ficus')
+
+    const items = within(screen.getByRole('list')).getAllByRole('listitem')
+    expect(items.map((item) => within(item).getByRole('heading').textContent)).toEqual([
+      'Bonsái de ficus',
+      'Ficus lira',
+      'Ficus elástica',
+    ])
+  })
+
+  it('sin coincidencias exactas lo dice y no enseña aproximadas como resultados', async () => {
+    const { input } = await renderLoaded()
+
+    await userEvent.type(input, 'yedras')
+
+    expect(screen.queryByRole('list')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'No encontramos «yedras»' })).toBeInTheDocument()
+  })
+
+  it('«Borrar» vacía la búsqueda, vuelve a enseñar todo y deja el foco en el campo', async () => {
+    const { input } = await renderLoaded()
+    await userEvent.type(input, 'yedras')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Borrar' }))
+
+    expect(input).toHaveValue('')
+    expect(input).toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Borrar' })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(
+      mockProducts.length,
+    )
+  })
+
+  it('el lector de pantalla oye el número de resultados cuando se deja de escribir', async () => {
+    const { input } = await renderLoaded()
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent(`${mockProducts.length} plantas`)
+
+    await userEvent.type(input, 'ficus')
+    expect(status).toHaveTextContent(`${mockProducts.length} plantas`)
+
+    await waitFor(() => expect(status).toHaveTextContent('3 plantas para «ficus»'))
+  })
+
+  it('el lector de pantalla oye cuando no hay resultados', async () => {
+    const { input } = await renderLoaded()
+
+    await userEvent.type(input, 'cactus')
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent('Sin resultados para «cactus»'),
+    )
+  })
+
+  it('el listado filtrado y la búsqueda vacía no tienen problemas de accesibilidad detectables', async () => {
+    const { container, input } = await renderLoaded()
+
+    await userEvent.type(input, 'ficus')
+    await expectNoAxeViolations(container)
+
+    await userEvent.clear(input)
+    await userEvent.type(input, 'cactus')
     await expectNoAxeViolations(container)
   })
 })

@@ -1,0 +1,62 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(100%, 25rem);
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+
+  &:focus-within {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.icon {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+
+  /* El aro lo pinta el contenedor. */
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  /* Chrome y Safari pintan su propia X además de «Borrar». */
+  &::-webkit-search-cancel-button {
+    appearance: none;
+    display: none;
+  }
+}
+
+.clear {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  margin-block: calc(-1 * var(--space-2));
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}

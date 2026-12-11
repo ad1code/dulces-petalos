@@ -4,8 +4,17 @@
   padding: var(--space-6) var(--space-page) var(--space-10);
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
 .title {
-  margin: 0 0 var(--space-6);
+  margin: 0;
   font-size: var(--text-display);
   font-weight: var(--font-weight-heavy);
   letter-spacing: var(--tracking-display);
@@ -22,10 +31,14 @@
 
 .state-title {
   margin: 0 0 var(--space-2);
-  color: var(--color-danger);
+  overflow-wrap: anywhere;
   font-size: var(--text-2xl);
   font-weight: var(--font-weight-heavy);
   line-height: 1.1;
+}
+
+.is-error {
+  color: var(--color-danger);
 }
 
 .state-text {
