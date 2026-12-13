@@ -71,7 +71,9 @@ export function careSheet(product: Product): CareSheet {
       : `se riega ${watering.toLowerCase()}`
 
   return {
-    summary: `Planta de ${height} que ${waters} y pide abono ${fertilizer.toLowerCase()}.`,
+    // Solo los tres datos con palabras de enlace; «fertilizante» es la palabra del
+    // enunciado y no se afirma nada que el contrato no diga (decisión 20).
+    summary: `Planta de ${height} que ${waters}, con fertilizante ${fertilizer.toLowerCase()}.`,
     watering,
     fertilizer,
     height,

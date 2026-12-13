@@ -35,7 +35,7 @@ describe('detalle: ficha de producto', () => {
     expect(screen.getByText(plain(formatPrice(snakePlant.price)))).toBeInTheDocument()
     expect(screen.getByText('IVA incluido')).toBeInTheDocument()
     expect(
-      screen.getByText('Planta de 40 cm que se riega cada dos semanas y pide abono nitrogenado.'),
+      screen.getByText('Planta de 40 cm que se riega cada dos semanas, con fertilizante nitrogenado.'),
     ).toBeInTheDocument()
   })
 

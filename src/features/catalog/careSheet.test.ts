@@ -50,16 +50,16 @@ describe('careSheet: la ficha solo traduce los datos del contrato', () => {
 
   it('la descripción corta es una frase hecha solo con los tres datos', () => {
     expect(plain(careSheet(snakePlant).summary)).toBe(
-      'Planta de 40 cm que se riega cada dos semanas y pide abono nitrogenado.',
+      'Planta de 40 cm que se riega cada dos semanas, con fertilizante nitrogenado.',
     )
     expect(plain(careSheet({ ...snakePlant, wateringsPerWeek: 1.5, heightInCm: 30 }).summary)).toBe(
-      'Planta de 30 cm que se riega tres veces cada dos semanas y pide abono nitrogenado.',
+      'Planta de 30 cm que se riega tres veces cada dos semanas, con fertilizante nitrogenado.',
     )
   })
 
   it('sin riego regular la frase sigue siendo correcta', () => {
     expect(plain(careSheet({ ...snakePlant, wateringsPerWeek: 0 }).summary)).toBe(
-      'Planta de 40 cm que no necesita riego regular y pide abono nitrogenado.',
+      'Planta de 40 cm que no necesita riego regular, con fertilizante nitrogenado.',
     )
   })
 
