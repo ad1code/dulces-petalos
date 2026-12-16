@@ -1,6 +1,8 @@
 # Local, fuera del repo público
 _privado/
-.claude/
+.claude/*
+!.claude/prds/
+!.claude/plans/
 CLAUDE.md
 
 # Dependencias y compilados
